@@ -5,6 +5,16 @@ Every release of `@developerhub/dh-skills`. Each one is tagged `vX.Y.Z` in
 published to [npm](https://www.npmjs.com/package/@developerhub/dh-skills) under the same
 version, unless its entry says otherwise.
 
+## 1.9.0 (2026-12-03)
+
+- `write-markdoc` covers adding an image file from your machine while Claude edits
+  through the DeveloperHub Editor MCP server: Claude uploads it with the server's
+  `upload_image` tool and shows it on the page by the `asset:` reference it gets back.
+  An image already on the web needs no upload: the page shows it by its address.
+- The README says where such an image goes: Claude uploads the file with a command it
+  runs, such as `curl`, to DeveloperHub's storage on Amazon S3, and it is added to the
+  project's Image Library.
+
 ## 1.8.1 (2026-11-21)
 
 - `organize-docs-repo` and `migrate-docs` follow Git Sync's rule for empty folders: a

@@ -51,7 +51,12 @@ These hold for every tag. Break one and the round-trip breaks.
    A text-less link round-trips to nothing.
 7. **Asset references stay verbatim.** An image `url="asset:zvlxyph4f37t"` is kept
    as-is; never resolve it to a URL. (Full `https://uploads.developerhub.io/…`
-   URLs are also valid; use whichever the surrounding pages use.)
+   URLs are also valid; use whichever the surrounding pages use.) To add an image
+   file from this machine while editing through the DeveloperHub Editor MCP
+   server, upload it with its `upload_image` tool and use the `asset:<id>` it
+   returns. An image already on the web needs no upload: use its address as the
+   `url`. In a Git-synced repository, images are files instead (see
+   [`organize-docs-repo`](../organize-docs-repo/SKILL.md)).
 8. **Reserve `#` (H1) for the page title.** Body headings start at `##`.
 
 ## Standard Markdown
