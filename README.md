@@ -90,9 +90,11 @@ background processes.
   `https://ai.developerhub.io/mcp`. It does nothing until you sign in to DeveloperHub
   and approve access. After that, Claude reads and changes the docs in your projects
   through it, with your account's role in each project, so the content Claude works
-  on passes between DeveloperHub and Claude. When you ask Claude to add an image file
-  from your machine, Claude uploads it with a command it runs, such as `curl`, to
-  DeveloperHub's storage on Amazon S3, and it goes to the project's Image Library.
+  on passes between DeveloperHub and Claude. When you ask Claude to add a file from
+  your machine through the server, Claude uploads it with a command it runs, such as
+  `curl`, to DeveloperHub's storage on Amazon S3: an image goes to the project's Image
+  Library, and an OpenAPI spec file becomes the API reference Claude creates or
+  changes.
   See the
   [DeveloperHub privacy policy](https://developerhub.io/privacy).
 - The migration validator runs only when the agent validates a migrated folder.

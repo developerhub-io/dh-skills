@@ -5,6 +5,13 @@ Every release of `@developerhub/dh-skills`. Each one is tagged `vX.Y.Z` in
 published to [npm](https://www.npmjs.com/package/@developerhub/dh-skills) under the same
 version, unless its entry says otherwise.
 
+## 1.9.1 (2026-12-13)
+
+- The README says where an OpenAPI spec file goes when you ask Claude to add one from
+  your machine through the DeveloperHub Editor MCP server: Claude uploads it with a
+  command it runs, such as `curl`, to DeveloperHub's storage on Amazon S3, and it
+  becomes the API reference Claude creates or changes.
+
 ## 1.9.0 (2026-12-03)
 
 - `write-markdoc` covers adding an image file from your machine while Claude edits
