@@ -5,12 +5,18 @@ Every release of `@developerhub/dh-skills`. Each one is tagged `vX.Y.Z` in
 published to [npm](https://www.npmjs.com/package/@developerhub/dh-skills) under the same
 version, unless its entry says otherwise.
 
-## 1.9.1 (2026-12-13)
+## 1.9.2 (2026-12-13)
 
-- The README says where an OpenAPI spec file goes when you ask Claude to add one from
-  your machine through the DeveloperHub Editor MCP server: Claude uploads it with a
-  command it runs, such as `curl`, to DeveloperHub's storage on Amazon S3, and it
-  becomes the API reference Claude creates or changes.
+- `write-markdoc` covers the DeveloperHub Editor MCP server's three new API reference
+  tools: `create_api_reference`, `publish_api_reference` and `unpublish_api_reference`.
+  A new reference starts as a draft that readers do not see until it is published.
+- It also covers sending an OpenAPI spec file from your machine, to create a reference
+  or, with `edit_api_reference`, to replace the spec of one that exists. Your agent
+  uploads the file with a command it runs, such as `curl`, to DeveloperHub's storage on
+  Amazon S3.
+- These tools are only for editing through the Editor MCP server. Nothing changes for
+  docs kept as files in a Git-synced repository, where a spec is still a file in
+  `refs/`. `write-markdoc` and `organize-docs-repo` both say so.
 
 ## 1.9.0 (2026-12-03)
 

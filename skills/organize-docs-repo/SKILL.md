@@ -1,7 +1,7 @@
 ---
 name: organize-docs-repo
 metadata:
-  version: "1.10"
+  version: "1.11"
 description: >-
   Understand and produce the file and folder layout of a DeveloperHub Git-synced
   documentation repository. Use whenever a task involves where a page file goes;
@@ -234,6 +234,11 @@ at depth 3: the spec `{version}/refs/{slug}.{yaml|yml|json}` and its sidecar
 `{version}/refs/{slug}.settings.yaml` (title + display toggles). A `.md` under
 `refs/` is unplaceable. A spec must be a single self-contained file; multi-file
 specs split with `$ref` across files do not validate.
+
+In a Git-synced repository, adding or changing a spec is a commit to this folder. The
+DeveloperHub Editor MCP server's API reference tools (`create_api_reference` and the
+rest) are only for editing through that server, and are covered in
+[`write-markdoc`](../write-markdoc/SKILL.md).
 
 ## Changelogs: `changelogs/`
 

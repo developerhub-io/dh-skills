@@ -1,14 +1,16 @@
 ---
 name: write-markdoc
 metadata:
-  version: "1.7"
+  version: "1.8"
 description: >-
   Write, author, edit, and format DeveloperHub documentation pages in the correct
   Markdoc syntax. Use whenever a task involves creating or editing a DeveloperHub
   docs page; writing page frontmatter; inserting or formatting a callout, code
   block, table, image, tabs, accordion, cards, video, badge, icon, or any other
   Markdoc block or inline tag; or when you need the exact syntax, attributes,
-  defaults, or allowed values for a DeveloperHub Markdoc tag.
+  defaults, or allowed values for a DeveloperHub Markdoc tag; or when working
+  through the DeveloperHub Editor MCP server to add an image from this machine, or
+  to create, change, publish or unpublish an API reference.
 ---
 
 # Writing DeveloperHub Markdoc
@@ -58,6 +60,38 @@ These hold for every tag. Break one and the round-trip breaks.
    `url`. In a Git-synced repository, images are files instead (see
    [`organize-docs-repo`](../organize-docs-repo/SKILL.md)).
 8. **Reserve `#` (H1) for the page title.** Body headings start at `##`.
+
+## API references through the Editor MCP server
+
+**Only when you edit through the DeveloperHub Editor MCP server.** In a Git-synced
+repository these tools play no part: an API reference there is a spec file under
+`refs/`, and it changes by commit like any other file (see
+[`organize-docs-repo`](../organize-docs-repo/SKILL.md)).
+
+An API reference is not a page. DeveloperHub builds it from an OpenAPI (or Swagger
+2.0) spec, so it has its own tools:
+
+| Tool | Does |
+|---|---|
+| `create_api_reference` | Creates a reference in a version from a spec. It starts as a draft readers do not see. |
+| `edit_api_reference` | Replaces the spec of a reference that exists. Saved as its draft; readers keep the published spec. |
+| `publish_api_reference` | Makes the draft live, and shows the reference to readers if it was hidden. |
+| `unpublish_api_reference` | Hides the reference from readers. Its spec and draft stay. |
+
+`list_api_references` gives the IDs. Creating one whose title the version already has
+is refused: edit that one instead. Publish or unpublish only when asked to.
+
+To send a spec file from this machine to `create_api_reference` or
+`edit_api_reference`:
+
+1. Call the tool with no spec. It returns an upload link, valid for 10 minutes.
+2. Upload the file to that link with an HTTP PUT of its raw bytes (the result has a
+   `curl` example). The file goes to DeveloperHub's storage on Amazon S3, at most
+   8 MB.
+3. Call the same tool again with the `upload_id` it gave you.
+
+A small spec can go as text in `spec` instead. Either way the spec must be one file:
+a `$ref` may point only inside it.
 
 ## Standard Markdown
 

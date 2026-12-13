@@ -13,8 +13,8 @@ repository layout around it (folders, navigation, settings, assets, and refs).
 
 As a Claude Code plugin, it also connects Claude to the
 [DeveloperHub Editor MCP server](https://docs.developerhub.io/support-center/editor-mcp-server),
-so Claude can find, write, publish and check pages in your DeveloperHub projects
-directly.
+so Claude can find, write, publish and check pages, and create, change and publish API
+references, in your DeveloperHub projects directly.
 
 ## What's inside
 
@@ -90,11 +90,11 @@ background processes.
   `https://ai.developerhub.io/mcp`. It does nothing until you sign in to DeveloperHub
   and approve access. After that, Claude reads and changes the docs in your projects
   through it, with your account's role in each project, so the content Claude works
-  on passes between DeveloperHub and Claude. When you ask Claude to add a file from
-  your machine through the server, Claude uploads it with a command it runs, such as
-  `curl`, to DeveloperHub's storage on Amazon S3: an image goes to the project's Image
-  Library, and an OpenAPI spec file becomes the API reference Claude creates or
-  changes.
+  on passes between DeveloperHub and Claude. When you ask your agent to add a file
+  from your machine through the server, it uploads the file with a command it runs,
+  such as `curl`, to DeveloperHub's storage on Amazon S3: an image goes to the
+  project's Image Library, and an OpenAPI spec file becomes the API reference your
+  agent creates or changes.
   See the
   [DeveloperHub privacy policy](https://developerhub.io/privacy).
 - The migration validator runs only when the agent validates a migrated folder.
